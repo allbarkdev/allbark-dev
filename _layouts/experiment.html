@@ -1,0 +1,50 @@
+<!doctype html>
+{%- comment -%}
+One experiment in the yard (/yard/<name>/). It loads only the yard's own sheet and script plus
+what the page lists in `css:` and `js:`, never devlog.css, so nothing here can leak into the
+rest of the site. See CONTRIBUTING.md → The yard.
+{%- endcomment -%}
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ page.title | escape }} · The yard · {{ site.title }}</title>
+<meta name="description" content="{{ page.description | strip_html | strip | escape }}" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0e121c" />
+<link rel="canonical" href="{{ page.url | absolute_url }}" />
+<link rel="icon" href="{{ '/assets/devlog/paw.svg' | relative_url }}" type="image/svg+xml" />
+<link rel="stylesheet" href="{{ '/assets/yard/yard.css' | relative_url }}" />
+{%- for href in page.css %}
+<link rel="stylesheet" href="{{ href | relative_url }}" />
+{%- endfor %}
+<meta property="og:site_name" content="{{ site.title }}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{{ page.title | escape }} · The yard" />
+<meta property="og:description" content="{{ page.description | strip_html | strip | escape }}" />
+<meta property="og:url" content="{{ page.url | absolute_url }}" />
+<meta property="og:image" content="{{ site.devlog.og_image | absolute_url }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ '/' | relative_url }}">{% include paw.html %}{{ site.title }}</a>
+  <nav aria-label="Site">
+    <a href="{{ '/yard/' | relative_url }}">The yard</a>
+    <a href="{{ '/devlog/' | relative_url }}">Blog</a>
+  </nav>
+</header>
+<main id="content">
+{{ content }}
+</main>
+<footer class="foot">
+  <p>An experiment in <a href="{{ '/yard/' | relative_url }}">the yard</a>, where things are allowed to be weird or half-broken.</p>
+</footer>
+<script src="{{ '/assets/yard/yard.js' | relative_url }}"></script>
+{%- for src in page.js %}
+<script src="{{ src | relative_url }}"></script>
+{%- endfor %}
+</body>
+</html>

@@ -48,6 +48,28 @@ no theme to maintain.
 Local preview, if you want one: `bundle install && bundle exec jekyll serve`, then open
 <http://localhost:4000/devlog/>. The `Gemfile` pins the same `github-pages` gem Pages uses.
 
+## Morph and the walk (site-wide effects)
+
+- **Morph**: `assets/devlog/devlog.css` turns on cross-document view transitions
+  (`@view-transition`), so every page that loads it morphs into the next. A post's week tag and
+  title carry `view-transition-name: w-<slug>` / `t-<slug>` wherever they're listed (home, blog
+  index, the post itself, its previous/next links), so they fly to their new spot. Names must be
+  unique on a page; if you list a post twice on one page, name only one of them. Plain policy
+  pages, `/play/` and `/homebrew/` don't load the sheet, so they never animate.
+- **The walk**: `.leash` (in `_layouts/devlog.html`) pays out across the top as you scroll, and
+  `.walk` on the blog index drops a paw print beside each week as it scrolls in. Both are CSS
+  scroll timelines inside `@supports`, and both are off under `prefers-reduced-motion`.
+
+## The yard
+
+`/yard/` is the playground. Each experiment is its own folder, `/yard/<name>/index.html` with
+`layout: experiment`, plus its CSS and JS beside it, listed in the page's `css:` and `js:` front
+matter. That layout loads only `assets/yard/yard.css` and `assets/yard/yard.js` (the night look
+and the "runs in your browser" chips), never `devlog.css`, so an experiment can be weird or
+half-broken without touching the rest of the site. Add a card for it in `yard/index.html`.
+Fonts (`assets/yard/fonts/`, SIL OFL) and three.js (`assets/yard/lib/`, MIT) are self-hosted,
+so the yard calls no third-party servers.
+
 ## The Bark Blog (devlog)
 
 A weekly deep dive into what got built that week, told from the developer's side. Tough outside,

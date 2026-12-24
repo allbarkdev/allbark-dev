@@ -1,0 +1,20 @@
+---
+layout: experiment
+title: Guard dog
+description: A guard dog made of GPU-simulated fur. Move toward it and the hackles go up. Slow down and stroke the fur.
+css: [/yard/guard-dog/guard-dog.css]
+js: [/yard/guard-dog/dog.js]
+---
+<section class="hero" id="guard-dog">
+	<div class="hero-copy">
+		<p class="num">WebGPU compute shader</p>
+		<h1>All bark,<br>mostly heart.</h1>
+		<p class="lede">Move toward the dog. The hackles go up. Slow down, stay a couple of seconds and stroke the fur. Jerk the pointer around and you start over.</p>
+		<p class="mood" id="dog-mood" aria-live="polite">Resting. Come closer.</p>
+		<p class="chip"><span id="dog-engine">Starting the fur</span></p>
+	</div>
+	<div class="dog-stage" id="dog-stage">
+		<canvas id="dog-fur" aria-hidden="true"></canvas>
+		<canvas id="dog-face" role="img" aria-label="A guard dog's head drawn in fur. It bristles when approached and settles when petted."></canvas>
+	</div>
+</section>

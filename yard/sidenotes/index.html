@@ -1,0 +1,20 @@
+---
+layout: experiment
+title: Sidenotes
+description: Notes tethered to a word by CSS anchor positioning and popovers. They flip when they run out of room.
+css: [/yard/sidenotes/sidenotes.css]
+---
+<section class="demo" id="sidenotes">
+	<div class="demo-head">
+		<p class="num">Anchor positioning and popovers</p>
+		<h1>Notes that stay on the leash</h1>
+		<p>Tap an underlined term. The note is tethered to the word by CSS, flips when it runs out of room and closes on a tap outside. Nothing measures the page in script.</p>
+		<p class="chip" data-test="anchor">Chrome 125, Safari 26, Firefox 147</p>
+	</div>
+	<article class="prose">
+		<p>Test pass 23 ran the SRD, the <button class="term" popovertarget="note-kibbles" style="anchor-name:--t1">Kibbles pack</button> and both together at once. It found a bug where one spell's name could quietly freeze a player's phone for the rest of the night, right in the middle of the <button class="term" popovertarget="note-wheel" style="anchor-name:--t2">combat wheel</button>. The fix was small. Finding it took a <button class="term" popovertarget="note-pass" style="anchor-name:--t3">full test pass</button> with a mixed table.</p>
+		<div class="note" popover id="note-kibbles" style="position-anchor:--t1"><strong>Kibbles pack</strong>Eight free classes from one designer, KibblesTasty, shipped as an optional pack in Cerberus.</div>
+		<div class="note" popover id="note-wheel" style="position-anchor:--t2"><strong>Combat wheel</strong>The turn screen in Cerberus. Your actions sit around a wheel, and a tap on a wedge does the thing.</div>
+		<div class="note" popover id="note-pass" style="position-anchor:--t3"><strong>Test pass</strong>An AI model plays a whole session as a player and a DM, then files what broke. Twenty three so far.</div>
+	</article>
+</section>

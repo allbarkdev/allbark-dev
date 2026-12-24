@@ -1,0 +1,19 @@
+---
+layout: experiment
+title: The walk
+description: Scroll a list of Bark Blog weeks. Paw prints land beside each one and a leash pays out with your progress, all in CSS.
+css: [/yard/walk/walk.css]
+js: [/yard/walk/walk.js]
+---
+<section class="demo" id="trail">
+	<div class="demo-head">
+		<p class="num">Scroll-driven animations</p>
+		<h1>The walk</h1>
+		<p>Scroll the list. Paw prints land beside each week as it comes into view, and the leash across the top pays out with your progress. No script runs while you scroll. The <a href="/devlog/">blog index</a> walks the same way.</p>
+		<p class="chip" data-test="sda">Chrome 115, Safari 26, Firefox 159</p>
+	</div>
+	<div class="walk" id="walk" tabindex="0" aria-label="Bark Blog weeks, scrollable">
+		<div class="walk-leash" aria-hidden="true"><b></b></div>
+		<ol id="walk-list"></ol>
+	</div>
+</section>

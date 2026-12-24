@@ -1,0 +1,19 @@
+---
+layout: experiment
+title: Morph
+description: Blog cards that become the page. The cover and the title travel to their new spots with a view transition.
+css: [/yard/morph/morph.css]
+js: [/yard/morph/morph.js]
+---
+<section class="demo" id="morph">
+	<div class="demo-head">
+		<p class="num">View transitions</p>
+		<h1>Cards that become the page</h1>
+		<p>Click a post. The cover and the title travel to their new spots. The real <a href="/devlog/">Bark Blog</a> does this between pages with a few lines of CSS and no script.</p>
+		<p class="chip" data-test="vt">Chrome 126, Safari 18.2, Firefox 162</p>
+	</div>
+	<div class="window" id="vt-window">
+		<div class="window-bar"><i></i><i></i><i></i><span id="vt-url">allbark.dev/devlog/</span></div>
+		<div class="window-body" id="vt-body"></div>
+	</div>
+</section>

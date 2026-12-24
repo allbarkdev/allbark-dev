@@ -10,15 +10,15 @@ description: The All Bark devlog. Every week, a deep dive into what we built, wh
 </section>
 
 {%- if site.posts.size > 0 %}
-<ol class="post-list" reversed>
+<ol class="post-list walk" reversed>
 {%- for post in site.posts %}
   <li>
     <a class="card" href="{{ post.url | relative_url }}">
       <p class="meta">
-        {%- if post.week %}<span class="tag">{{ post.week | split: "-" | last }}</span>{% endif %}
+        {%- if post.week %}<span class="tag post-tag" style="view-transition-name: w-{{ post.slug }}">{{ post.week | split: "-" | last }}</span>{% endif %}
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
       </p>
-      <h2>{{ post.title | smartify }}</h2>
+      <h2 class="post-title" style="view-transition-name: t-{{ post.slug }}">{{ post.title | smartify }}</h2>
       {%- if post.description %}<p>{{ post.description }}</p>{% endif %}
     </a>
   </li>
