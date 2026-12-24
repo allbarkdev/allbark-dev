@@ -1,0 +1,126 @@
+/* 2 view transitions */
+.window {
+	border: 1px solid var(--fence);
+	border-radius: 14px;
+	background: var(--yard);
+	overflow: hidden;
+}
+.window-bar {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 14px;
+	border-bottom: 1px solid var(--fence);
+	font: 400 0.76rem var(--mono);
+	color: var(--dim);
+}
+.window-bar i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--fence);
+}
+.window-bar span {
+	margin-left: 10px;
+}
+.window-body {
+	padding: 18px;
+	min-height: 430px;
+}
+.vt-list {
+	display: grid;
+	gap: 12px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.vt-card {
+	display: grid;
+	grid-template-columns: 112px minmax(0, 1fr);
+	gap: 16px;
+	align-items: center;
+	width: 100%;
+	text-align: left;
+	background: var(--night);
+	border: 1px solid var(--fence);
+	border-radius: 12px;
+	padding: 12px;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+.vt-card:hover {
+	border-color: var(--porch);
+}
+.cover {
+	aspect-ratio: 16 / 10;
+	border-radius: 8px;
+	display: grid;
+	place-items: center;
+	font: 400 1.5rem var(--display);
+	color: rgb(14 18 28 / 0.8);
+	background: var(--c1);
+	background-image: radial-gradient(circle at 78% 18%, var(--c2) 0 26%, transparent 27%), repeating-linear-gradient(115deg, transparent 0 14px, rgb(0 0 0 / 0.1) 14px 16px);
+	overflow: hidden;
+}
+.vt-title {
+	font: 400 1.08rem/1.15 var(--display);
+	text-wrap: balance;
+	width: fit-content;
+}
+.vt-card .meta,
+.vt-post .meta {
+	font: 400 0.74rem var(--mono);
+	color: var(--dim);
+	margin-bottom: 6px;
+}
+.vt-post {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.vt-post .cover {
+	aspect-ratio: 16 / 6;
+	font-size: 3.2rem;
+	border-radius: 12px;
+}
+.vt-post .vt-title {
+	font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+}
+.vt-post p.body {
+	color: var(--dim);
+	max-width: 60ch;
+}
+.back {
+	align-self: flex-start;
+	background: none;
+	border: 0;
+	color: var(--porch);
+	font: 500 0.82rem var(--mono);
+	padding: 4px 0;
+	cursor: pointer;
+}
+::view-transition-group(vt-cover),
+::view-transition-group(vt-title) {
+	animation-duration: 0.55s;
+	animation-timing-function: cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+::view-transition-old(vt-title),
+::view-transition-new(vt-title) {
+	height: 100%;
+	object-fit: cover;
+	object-position: left top;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.3s;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation-duration: 0.01s;
+	}
+}

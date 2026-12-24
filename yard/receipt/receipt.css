@@ -1,0 +1,138 @@
+@property --cents {
+	syntax: '<integer>';
+	inherits: true;
+	initial-value: 6636;
+}
+@property --bite {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 46px;
+}
+@property --swap {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 1;
+}
+/* 7 byte receipt */
+.receipt-lane {
+	display: grid;
+	place-items: center;
+	padding: 24px 0;
+}
+.receipt {
+	--cents: 6636;
+	--bite: 46px;
+	--swap: 1;
+	width: min(340px, 100%);
+	background: var(--paper);
+	color: var(--ink);
+	font: 400 0.92rem/1.4 var(--mono);
+	padding: 26px 22px 30px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	rotate: -1.5deg;
+	-webkit-mask:
+		radial-gradient(circle var(--bite) at calc(100% - 4px) calc(100% - 64px), transparent 98%, #000 100%),
+		radial-gradient(circle calc(var(--bite) * 0.72) at calc(100% - var(--bite) * 0.95) calc(100% - 26px), transparent 98%, #000 100%),
+		radial-gradient(circle calc(var(--bite) * 0.6) at calc(100% - 6px) calc(100% - 64px - var(--bite) * 1.15), transparent 98%, #000 100%);
+	-webkit-mask-composite: source-in;
+	mask:
+		radial-gradient(circle var(--bite) at calc(100% - 4px) calc(100% - 64px), transparent 98%, #000 100%),
+		radial-gradient(circle calc(var(--bite) * 0.72) at calc(100% - var(--bite) * 0.95) calc(100% - 26px), transparent 98%, #000 100%),
+		radial-gradient(circle calc(var(--bite) * 0.6) at calc(100% - 6px) calc(100% - 64px - var(--bite) * 1.15), transparent 98%, #000 100%);
+	mask-composite: intersect;
+}
+.r-head {
+	text-align: center;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+}
+.r-head span {
+	font-weight: 400;
+	letter-spacing: 0;
+	color: #7a6850;
+}
+.receipt ul {
+	list-style: none;
+	margin: 0;
+	padding: 14px 0;
+	border-block: 1px dashed #9c8a6c;
+	display: grid;
+	gap: 7px;
+}
+.receipt li {
+	display: flex;
+	gap: 10px;
+	font-variant-numeric: tabular-nums;
+}
+.receipt li > span:first-child {
+	flex: 1;
+}
+.was {
+	color: #7a6850;
+	text-decoration: line-through;
+	text-decoration-color: rgb(182 48 48 / var(--swap));
+	opacity: calc(1 - var(--swap) * 0.45);
+}
+.now {
+	font-weight: 600;
+	color: #2c6a1c;
+	opacity: var(--swap);
+}
+.r-total {
+	display: flex;
+	justify-content: space-between;
+	font-size: 1.3rem;
+	font-weight: 600;
+	padding-right: 64px;
+}
+.count {
+	counter-reset: dollars calc(round(down, var(--cents) / 100)) pennies calc(mod(var(--cents), 100));
+	font-variant-numeric: tabular-nums;
+}
+.count::after {
+	content: '$' counter(dollars) '.' counter(pennies, decimal-leading-zero);
+}
+.r-foot {
+	color: #2c6a1c;
+	opacity: var(--swap);
+	padding-right: 64px;
+}
+@supports (animation-timeline: view()) {
+	.receipt {
+		animation: chomp linear both;
+		animation-timeline: view(block);
+		animation-range: cover 22% cover 58%;
+	}
+}
+@keyframes chomp {
+	0% {
+		--cents: 8911;
+		--bite: 0px;
+		--swap: 0;
+	}
+	55% {
+		--swap: 1;
+		--bite: 0px;
+	}
+	80% {
+		--cents: 6636;
+	}
+	100% {
+		--cents: 6636;
+		--bite: 46px;
+		--swap: 1;
+	}
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+	.receipt {
+		animation: none;
+	}
+}
+/* Room to scroll the receipt through the viewport, so the chomp has a runway. */
+.receipt-lane {
+	padding-block: 55vh;
+}

@@ -1,0 +1,283 @@
+/* The yard at night: shared look for every experiment page (/yard/<name>/).
+   Fonts are self-hosted (SIL OFL, licenses beside them). Experiments add their own sheet. */
+@font-face {
+	font-family: 'Bowlby One';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('fonts/bowlby-one-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Figtree';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('fonts/figtree-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Figtree';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('fonts/figtree-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Figtree';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('fonts/figtree-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+}
+:root {
+	--night: #0e121c;
+	--yard: #171d2c;
+	--fence: #2a3349;
+	--bone: #efe6d3;
+	--dim: #97a0b6;
+	--porch: #f2a541;
+	--heart: #ec4a57;
+	--paper: #f3e8cf;
+	--ink: #2b2118;
+	--display: 'Bowlby One', 'Arial Black', Impact, sans-serif;
+	--body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+	--mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+	--paw-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='14' cy='27' rx='6.5' ry='8.5' transform='rotate(-18 14 27)'/%3E%3Cellipse cx='25' cy='15' rx='6.5' ry='9'/%3E%3Cellipse cx='39' cy='15' rx='6.5' ry='9'/%3E%3Cellipse cx='50' cy='27' rx='6.5' ry='8.5' transform='rotate(18 50 27)'/%3E%3Cpath d='M32 30c-9 0-17 10-17 18 0 6 5 9 10 8 3-.6 4.6-2 7-2s4 1.4 7 2c5 1 10-2 10-8 0-8-8-18-17-18z'/%3E%3C/svg%3E");
+	color-scheme: dark;
+}
+* {
+	box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 72px;
+}
+body {
+	margin: 0;
+	background: var(--night);
+	color: var(--bone);
+	font: 400 17px/1.55 var(--body);
+	overflow-x: hidden;
+}
+a {
+	color: var(--porch);
+}
+:focus-visible {
+	outline: 2px solid var(--porch);
+	outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+	font-family: var(--display);
+	font-weight: 400;
+	line-height: 1.02;
+	margin: 0;
+	text-wrap: balance;
+}
+h1 {
+	font-size: clamp(2.7rem, 7.2vw, 5.6rem);
+	letter-spacing: -0.01em;
+}
+h2 {
+	font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+}
+p {
+	margin: 0;
+}
+
+/* page leash: scroll progress */
+.leash {
+	position: fixed;
+	inset: 0 0 auto 0;
+	height: 3px;
+	background: var(--porch);
+	transform-origin: 0 50%;
+	z-index: 20;
+	transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+	.leash {
+		animation: pay-out linear both;
+		animation-timeline: scroll(root);
+	}
+}
+@keyframes pay-out {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+.top {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px clamp(16px, 4vw, 48px);
+	background: color-mix(in srgb, var(--night) 86%, transparent);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--fence);
+}
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--display);
+	color: var(--bone);
+	text-decoration: none;
+	font-size: 1.05rem;
+}
+.brand span {
+	font: 500 0.8rem var(--mono);
+	color: var(--dim);
+}
+.paw {
+	width: 22px;
+	height: 22px;
+	color: var(--porch);
+}
+.top nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	font: 500 0.82rem var(--mono);
+}
+.top nav a {
+	color: var(--dim);
+	text-decoration: none;
+}
+.top nav a:hover {
+	color: var(--bone);
+}
+
+main {
+	padding-top: clamp(24px, 4vw, 48px);
+	display: flex;
+	flex-direction: column;
+	gap: clamp(64px, 10vw, 128px);
+	padding: 0 clamp(16px, 4vw, 48px) 96px;
+	max-width: 1240px;
+	margin: 0 auto;
+}
+.num {
+	font: 600 0.76rem var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--porch);
+}
+.chip {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	align-self: flex-start;
+	font: 400 0.76rem var(--mono);
+	color: var(--dim);
+	border: 1px solid var(--fence);
+	border-radius: 14px;
+	padding: 5px 12px;
+}
+.chip b {
+	font-weight: 600;
+	color: var(--porch);
+}
+.chip b.off {
+	color: var(--heart);
+}
+
+/* demo sections */
+.demo {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: 24px clamp(24px, 5vw, 64px);
+	align-items: start;
+}
+.demo-head {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	position: sticky;
+	top: 88px;
+}
+.demo-head > p:not(.num):not(.chip) {
+	color: var(--dim);
+	max-width: 42ch;
+}
+@media (max-width: 860px) {
+	.demo {
+		grid-template-columns: 1fr;
+	}
+	.demo-head {
+		position: static;
+	}
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	align-items: center;
+}
+.btn {
+	font: 400 0.95rem var(--display);
+	color: var(--night);
+	background: var(--porch);
+	border: 0;
+	border-radius: 999px;
+	padding: 10px 20px;
+	cursor: pointer;
+}
+.btn.ghost {
+	background: none;
+	color: var(--bone);
+	box-shadow: inset 0 0 0 1px var(--fence);
+}
+.btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+.hint {
+	font: 400 0.78rem var(--mono);
+	color: var(--dim);
+}
+
+.foot {
+	border-top: 1px solid var(--fence);
+	padding: 24px clamp(16px, 4vw, 48px) 48px;
+	color: var(--dim);
+	font: 400 0.8rem var(--mono);
+	max-width: 1240px;
+	margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.leash {
+		animation: none;
+	}
+}
+.demo-head h1 {
+	font-size: clamp(1.9rem, 4vw, 3rem);
+}

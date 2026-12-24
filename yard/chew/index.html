@@ -1,0 +1,32 @@
+---
+layout: experiment
+title: The dog ate my blog post
+description: A card of real HTML painted through a canvas. The text stays selectable while the dog takes bites out of it.
+css: [/yard/chew/chew.css]
+js: [/yard/chew/chew.js]
+---
+<section class="demo" id="chew">
+	<div class="demo-head">
+		<p class="num">HTML-in-canvas</p>
+		<h1>The dog ate my blog post</h1>
+		<p>This card is real HTML painted through a canvas. You can still select the text and follow the link, and the paper lifts under your pointer. Press the button and the dog takes a piece.</p>
+		<p class="chip" data-test="hic">Chrome 157 and Edge only</p>
+	</div>
+	<div class="chew-wrap">
+		<div class="chew-stage" id="chew-stage">
+			<canvas id="chew-canvas">
+				<article class="paper" id="chew-card">
+					<p class="paper-meta">W50 · December 13, 2026</p>
+					<h3>One spell name stalled the whole table</h3>
+					<p>Test pass 23 ran the SRD, the Kibbles pack and both together at once, and found a bug where one spell's name could quietly freeze a player's phone for the rest of the night.</p>
+					<p><a href="/devlog/">Read the Bark Blog</a></p>
+				</article>
+			</canvas>
+		</div>
+		<div class="row">
+			<button class="btn" id="chew-bite" type="button">Take a bite</button>
+			<button class="btn ghost" id="chew-reset" type="button">New paper</button>
+			<span class="hint" id="chew-note"></span>
+		</div>
+	</div>
+</section>

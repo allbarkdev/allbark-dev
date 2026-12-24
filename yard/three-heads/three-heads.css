@@ -1,0 +1,37 @@
+/* 6 cerberus */
+.yard {
+	position: relative;
+	height: 460px;
+	border: 1px solid var(--fence);
+	border-radius: 14px;
+	overflow: hidden;
+	cursor: pointer;
+	touch-action: pan-y;
+	background:
+		radial-gradient(70% 60% at 50% 100%, #3a2430 0%, transparent 70%),
+		var(--yard);
+}
+.yard canvas,
+#die-mount {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+#die-mount canvas {
+	pointer-events: none;
+}
+.roll {
+	position: absolute;
+	left: 18px;
+	top: 14px;
+	font: 400 1.5rem var(--display);
+	color: var(--bone);
+	pointer-events: none;
+}
+.roll small {
+	display: block;
+	font: 400 0.76rem var(--mono);
+	color: var(--dim);
+}
+

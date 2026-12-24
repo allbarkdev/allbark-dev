@@ -1,0 +1,20 @@
+---
+layout: experiment
+title: Three heads, one die
+description: Three dog heads follow your pointer, each at its own speed. Click to throw a d20 picked by the browser's secure random source.
+css: [/yard/three-heads/three-heads.css]
+js: [/assets/yard/lib/three-r128.min.js, /yard/three-heads/three-heads.js]
+---
+<section class="demo" id="cerberus">
+	<div class="demo-head">
+		<p class="num">Canvas and WebGL</p>
+		<h1>Three heads, one die</h1>
+		<p>Each head follows your pointer at its own speed. Click the yard to throw a d20. The number is picked first by the browser's secure random source, and the die only acts it out.</p>
+		<p class="chip" data-test="webgl">Works everywhere with WebGL</p>
+	</div>
+	<div class="yard" id="yard" role="button" tabindex="0" aria-label="Roll a d20">
+		<canvas id="heads" aria-hidden="true"></canvas>
+		<div id="die-mount" aria-hidden="true"></div>
+		<p class="roll" id="roll-out" aria-live="polite">Click to roll</p>
+	</div>
+</section>

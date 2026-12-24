@@ -24,11 +24,11 @@ description: All Bark is a one-person indie studio building small apps with AI t
     <div class="feature-body">
       <p class="meta">
         <span class="kicker">Latest</span>
-        {%- if latest.week %}<span class="tag">{{ latest.week | split: "-" | last }}</span>{% endif %}
+        {%- if latest.week %}<span class="tag post-tag" style="view-transition-name: w-{{ latest.slug }}">{{ latest.week | split: "-" | last }}</span>{% endif %}
         <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%B %-d, %Y" }}</time>
         {%- if latest.app %}<span class="dot" aria-hidden="true">·</span><span>{{ latest.app }}</span>{% endif %}
       </p>
-      <h3>{{ latest.title | smartify }}</h3>
+      <h3 class="post-title" style="view-transition-name: t-{{ latest.slug }}">{{ latest.title | smartify }}</h3>
       {%- if latest.description %}<p>{{ latest.description }}</p>{% endif %}
     </div>
   </a>
@@ -38,10 +38,10 @@ description: All Bark is a one-person indie studio building small apps with AI t
     <li>
       <a class="card" href="{{ post.url | relative_url }}">
         <p class="meta">
-          {%- if post.week %}<span class="tag">{{ post.week | split: "-" | last }}</span>{% endif %}
+          {%- if post.week %}<span class="tag post-tag" style="view-transition-name: w-{{ post.slug }}">{{ post.week | split: "-" | last }}</span>{% endif %}
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
         </p>
-        <h3>{{ post.title | smartify }}</h3>
+        <h3 class="post-title" style="view-transition-name: t-{{ post.slug }}">{{ post.title | smartify }}</h3>
       </a>
     </li>
   {%- endfor %}

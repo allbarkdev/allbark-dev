@@ -1,0 +1,55 @@
+---
+layout: app
+title: The yard
+site_name: All Bark
+description: The All Bark yard, a playground of browser experiments. A fur-covered guard dog, cards that morph into posts, paw prints that follow your scroll and more.
+---
+{%- comment -%}
+The yard: one page per experiment under /yard/<name>/, each on _layouts/experiment.html with
+its own CSS and JS beside it. Add new ones to the list below. See CONTRIBUTING.md → The yard.
+{%- endcomment -%}
+<section class="hero">
+  <h1>The yard</h1>
+  <p class="dek">Where the dog gets to play. Browser experiments, one per page. Some need a brand-new
+  browser, and some are a little broken on purpose.</p>
+</section>
+
+<section class="apps" aria-label="Experiments">
+  <ul class="app-list">
+    <li class="card app">
+      <p class="meta"><span class="status">WebGPU</span></p>
+      <h3><a href="{{ '/yard/guard-dog/' | relative_url }}">Guard dog</a></h3>
+      <p>A dog made of fur strands. Come in fast and the hackles go up. Slow down and pet it.</p>
+    </li>
+    <li class="card app">
+      <p class="meta"><span class="status">View transitions</span></p>
+      <h3><a href="{{ '/yard/morph/' | relative_url }}">Morph</a></h3>
+      <p>Cards that become the page. Live on the blog now.</p>
+    </li>
+    <li class="card app">
+      <p class="meta"><span class="status">Scroll-driven CSS</span></p>
+      <h3><a href="{{ '/yard/walk/' | relative_url }}">The walk</a></h3>
+      <p>Paw prints and a leash that follow your scroll. Live on the blog now.</p>
+    </li>
+    <li class="card app">
+      <p class="meta"><span class="status">Anchor positioning</span></p>
+      <h3><a href="{{ '/yard/sidenotes/' | relative_url }}">Sidenotes</a></h3>
+      <p>Notes tied to a word by CSS that flip when they run out of room.</p>
+    </li>
+    <li class="card app">
+      <p class="meta"><span class="status">HTML-in-canvas</span></p>
+      <h3><a href="{{ '/yard/chew/' | relative_url }}">The dog ate my blog post</a></h3>
+      <p>Real, selectable HTML painted through a canvas, with bites taken out.</p>
+    </li>
+    <li class="card app">
+      <p class="meta"><span class="status">WebGL</span></p>
+      <h3><a href="{{ '/yard/three-heads/' | relative_url }}">Three heads, one die</a></h3>
+      <p>Three heads track your pointer while a d20 tumbles to a roll it already knows.</p>
+    </li>
+    <li class="card app">
+      <p class="meta"><span class="status">Scroll-driven CSS</span></p>
+      <h3><a href="{{ '/yard/receipt/' | relative_url }}">A bite out of the total</a></h3>
+      <p>A receipt whose total counts down as you scroll, counting done in CSS.</p>
+    </li>
+  </ul>
+</section>

@@ -1,0 +1,124 @@
+/* 3 the walk */
+.walk {
+	position: relative;
+	height: 460px;
+	overflow-y: auto;
+	border: 1px solid var(--fence);
+	border-radius: 14px;
+	background: var(--yard);
+	scroll-timeline: --walk block;
+}
+.walk-leash {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	height: 6px;
+	background: var(--night);
+}
+.walk-leash b {
+	display: block;
+	height: 100%;
+	width: 100%;
+	transform-origin: 0 50%;
+	background: repeating-linear-gradient(90deg, var(--porch) 0 10px, #c97f26 10px 14px);
+}
+.walk ol {
+	list-style: none;
+	margin: 0;
+	padding: 20px 20px 20px 84px;
+	display: grid;
+	gap: 26px;
+}
+.walk li {
+	position: relative;
+	padding-bottom: 26px;
+	border-bottom: 1px solid var(--fence);
+}
+.walk li h3 {
+	font-size: 1.15rem;
+	margin: 4px 0 6px;
+}
+.walk li p {
+	color: var(--dim);
+	font-size: 0.95rem;
+}
+.walk li .meta {
+	font: 400 0.74rem var(--mono);
+	color: var(--porch);
+}
+.walk li::before {
+	content: '';
+	position: absolute;
+	left: -62px;
+	top: 0;
+	width: 34px;
+	height: 34px;
+	background: var(--bone);
+	-webkit-mask: var(--paw-mask) center / contain no-repeat;
+	mask: var(--paw-mask) center / contain no-repeat;
+	rotate: 168deg;
+	translate: 0 0;
+}
+.walk li:nth-child(even)::before {
+	left: -38px;
+	rotate: 192deg;
+}
+@supports (animation-timeline: view()) {
+	.walk-leash b {
+		animation: walk-pay-out linear both;
+		animation-timeline: --walk;
+	}
+	.walk li::before {
+		animation: step linear both;
+		animation-timeline: view(block);
+		animation-range: entry 20% entry 130%;
+	}
+	.walk li {
+		animation: arrive linear both;
+		animation-timeline: view(block);
+		animation-range: entry 0% entry 110%;
+	}
+}
+@keyframes step {
+	0% {
+		opacity: 0;
+		scale: 1.9;
+		translate: 0 -26px;
+	}
+	70% {
+		opacity: 1;
+		scale: 0.9;
+		translate: 0 0;
+	}
+	100% {
+		opacity: 0.85;
+		scale: 1;
+	}
+}
+@keyframes arrive {
+	from {
+		opacity: 0.25;
+		translate: 18px 0;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@keyframes walk-pay-out {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.walk-leash b,
+	.walk li,
+	.walk li::before {
+		animation: none;
+	}
+}

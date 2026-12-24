@@ -1,0 +1,44 @@
+/* 5 chew */
+.chew-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.chew-stage {
+	border: 1px dashed var(--fence);
+	border-radius: 14px;
+	padding: 0;
+	background: var(--yard);
+}
+#chew-canvas {
+	display: block;
+	width: 100%;
+	height: 360px;
+}
+.paper {
+	width: min(520px, 86%);
+	background: var(--paper);
+	color: var(--ink);
+	padding: 26px 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	font-family: Georgia, 'Iowan Old Style', serif;
+}
+.paper h3 {
+	font-size: 1.55rem;
+	color: var(--ink);
+}
+.paper a {
+	color: #8a4b12;
+}
+.paper-meta {
+	font: 400 0.76rem var(--mono);
+	color: #7a6850;
+}
+.chew-stage.plain {
+	padding: 30px;
+	display: grid;
+	place-items: center;
+	min-height: 360px;
+}

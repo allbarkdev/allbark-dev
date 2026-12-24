@@ -1,0 +1,29 @@
+---
+layout: experiment
+title: A bite out of the total
+description: Scroll past a receipt. Cheaper prices swap in, the total counts down and a bite comes out of the corner, all in CSS.
+css: [/yard/receipt/receipt.css]
+---
+<section class="demo" id="byte">
+	<div class="demo-head">
+		<p class="num">Scroll-driven animations</p>
+		<h1>A bite out of the total</h1>
+		<p>Scroll past the receipt. Cheaper prices swap in, the total counts down and a bite comes out of the corner. All of it is CSS tied to scroll position, including the counting.</p>
+		<p class="chip" data-test="sda">Chrome 115, Safari 26, Firefox 159</p>
+	</div>
+	<div class="receipt-lane">
+		<div class="receipt">
+			<p class="r-head">GOOD BOY GROCERY<br><span>Store 0412 · Tue 4:12 PM</span></p>
+			<ul>
+				<li><span>Kibble, 30 lb</span><span class="was">41.99</span><span class="now">31.49</span></li>
+				<li><span>Peanut butter</span><span class="keep">4.29</span></li>
+				<li><span>Chicken thighs</span><span class="was">13.86</span><span class="now">9.90</span></li>
+				<li><span>Tennis balls, 3 ct</span><span class="keep">5.49</span></li>
+				<li><span>Coffee, whole bean</span><span class="was">14.99</span><span class="now">9.99</span></li>
+				<li><span>Poop bags, 120 ct</span><span class="was">8.49</span><span class="now">5.20</span></li>
+			</ul>
+			<p class="r-total"><span>Total</span><span class="count" aria-label="Total drops from 89.11 dollars to 66.36 dollars"></span></p>
+			<p class="r-foot">4 better prices nearby</p>
+		</div>
+	</div>
+</section>
